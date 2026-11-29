@@ -18,7 +18,7 @@ class TestHarnessTest < ActiveSupport::TestCase
   end
 
   test "weather stub answers any other path with a JSON 404" do
-    response = Net::HTTP.get_response(URI("#{WeatherStub.url}/points/39.5,-104.9"))
+    response = Net::HTTP.get_response(URI("#{WeatherStub.url}/no/such/path"))
 
     assert_equal "404", response.code
     assert_equal "application/json", response["content-type"]
