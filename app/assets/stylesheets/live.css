@@ -47,7 +47,6 @@
   flex: none;
   width: 10px;
   height: 10px;
-  margin-left: 4px;
   border-radius: 50%;
   background: #22A45D;
   box-shadow: 0 0 0 4px #CFE8D7;
@@ -68,7 +67,7 @@
   .live-stamp {
     position: absolute;
     right: 0;
-    bottom: calc(100% + 28px + (var(--live-heading-size) * 0.575) - 10px);
+    bottom: calc(100% + 28px + (var(--live-heading-size) * 0.575) - 8px);
     justify-content: flex-end;
     max-width: var(--live-stamp-width);
     margin-bottom: 0;
@@ -105,11 +104,11 @@
   font-family: var(--font-heading);
   font-size: 20px;
   font-weight: 600;
-  line-height: 26px;
+  line-height: 20px;
 }
 
 .live-card__time {
-  margin-top: 2px;
+  margin-top: 6px;
   color: var(--muted);
   font-size: 14px;
   line-height: 20px;
@@ -118,7 +117,7 @@
 .live-card__badge {
   display: flex;
   width: fit-content;
-  margin-top: 12px;
+  margin-top: 13px;
   padding: 5px 10px;
 }
 
@@ -129,8 +128,9 @@
 
 .live-card__stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 110px));
-  margin: 10px 0 0;
+  /* 110px columns as in the comps; the last one only needs to fit its value. */
+  grid-template-columns: repeat(2, minmax(0, 110px)) minmax(min-content, 1fr);
+  margin: 12px 0 0;
 }
 
 .live-stat {
@@ -157,7 +157,7 @@
 }
 
 .live-card__next {
-  margin-top: 16px;
+  margin-top: 15px;
   color: var(--court-2);
   font-size: 14px;
   font-weight: 700;
@@ -166,7 +166,7 @@
 
 .live-card__down,
 .live-card__none {
-  margin-top: 13px;
+  margin-top: 14px;
   color: var(--muted);
   font-size: 14px;
   font-weight: 700;
@@ -200,7 +200,7 @@
 .live-skel--time { width: 145px; height: 14px; margin-top: 10px; }
 .live-skel--badge { width: 84px; height: 28px; margin-top: 14px; }
 .live-skel-rule { margin-top: 12px; }
-.live-skel-stat { min-width: 0; padding-top: 7px; }
+.live-skel-stat { min-width: 0; padding-top: 5px; }
 .live-skel--value { width: 71px; height: 18px; }
 .live-skel--label { width: 51px; height: 12px; margin-top: 9px; }
 .live-skel--next { width: 274px; height: 14px; margin-top: 20px; }
@@ -218,7 +218,7 @@
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  padding: 20px 20px 22px;
+  padding: 20px 20px 21px;
   background: var(--paper);
   border: 1px dashed var(--line);
   border-radius: var(--radius-md);
@@ -242,7 +242,7 @@
 }
 
 .live-notice__body {
-  margin-top: 2px;
+  margin-top: 4px;
   color: var(--muted);
   font-size: 16px;
   line-height: 24px;
