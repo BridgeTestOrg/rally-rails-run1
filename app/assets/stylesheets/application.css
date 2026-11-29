@@ -359,7 +359,7 @@ a {
   font-weight: 800;
   font-size: clamp(40px, 6vw, 76px);
   line-height: 1.05;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   color: var(--paper);
 }
 
