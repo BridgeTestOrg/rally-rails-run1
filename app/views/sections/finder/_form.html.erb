@@ -1,0 +1,49 @@
+<%# locals: (filters:) -%>
+<%= form_with url: root_path, method: :get, local: true,
+      skip_enforcing_utf8: true, authenticity_token: false,
+      class: "finder-form",
+      html: { "aria-label": copy("finder.formLabel") },
+      data: {
+        turbo_frame: "finder_results",
+        turbo_action: "replace",
+        controller: "finder-form",
+        action: [
+          "change->finder-form#submit",
+          "turbo:submit-start->finder-form#started",
+          "turbo:before-fetch-response->finder-form#response",
+          "turbo:fetch-request-error->finder-form#errored",
+          "turbo:submit-end->finder-form#ended",
+          "turbo:frame-load@document->finder-form#announce",
+          "turbo:frame-missing@document->finder-form#missing",
+          "turbo:before-cache@document->finder-form#reset"
+        ].join(" ")
+      } do %>
+  <% FinderHelper::RADIO_GROUPS.each do |name, values| %>
+    <fieldset class="finder-group" role="radiogroup" aria-labelledby="finder-legend-<%= name %>">
+      <legend class="finder-legend" id="finder-legend-<%= name %>"><%= copy("finder.groups.#{name}") %></legend>
+      <div class="finder-segmented">
+        <% values.each do |value| %>
+          <% id = "finder-#{name}-#{value.downcase}" %>
+          <%= radio_button_tag name, value, filters.public_send(name) == value, id: id, class: "finder-segment__input" %>
+          <%= label_tag id, copy("#{FinderHelper::RADIO_LABELS[name]}.#{value}"), class: "finder-segment" %>
+        <% end %>
+      </div>
+    </fieldset>
+  <% end %>
+
+  <fieldset class="finder-group">
+    <legend class="finder-legend"><%= copy("finder.groups.mustHave") %></legend>
+    <% FinderHelper::CHECKBOXES.each do |name| %>
+      <div class="finder-check">
+        <%= check_box_tag name, "1", filters.public_send(name), id: "finder-#{name}", class: "finder-check__input" %>
+        <%= label_tag "finder-#{name}", copy("finder.#{name}"), class: "finder-check__label" %>
+      </div>
+    <% end %>
+  </fieldset>
+
+  <noscript>
+    <div class="finder-submit">
+      <%= rally_button copy("finder.submitNoScript"), variant: :court, type: "submit" %>
+    </div>
+  </noscript>
+<% end %>
