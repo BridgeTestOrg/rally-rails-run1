@@ -1,0 +1,249 @@
+/*
+ * Live conditions (RRL-4): heading row stamp, city cards, skeleton and the
+ * all-unavailable notice. Loaded by `stylesheet_link_tag :app`; uses the
+ * Foundation tokens from application.css.
+ *
+ * The card and the skeleton card share one min-height class (.live-card), so
+ * the skeleton-to-card swap does not shift the page. Nothing is clipped: at
+ * larger text sizes the boxes grow instead.
+ */
+
+.live {
+  --live-stamp-width: 380px;
+  --live-heading-size: clamp(28px, 3.2vw, 40px); /* .section-heading__title */
+}
+
+/* The frame's column: the same width and gutter as Foundation's container. */
+.live-body {
+  width: 100%;
+  max-width: 1160px;
+  margin-inline: auto;
+  margin-top: 28px;
+  padding-inline: var(--gutter);
+}
+
+.live-region {
+  position: relative;
+}
+
+.live-frame {
+  display: block;
+}
+
+/* ---------- Stamp ---------- */
+
+.live-stamp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 20px;
+  margin-bottom: 43px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.live-stamp__dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-left: 4px;
+  border-radius: 50%;
+  background: #22A45D;
+  box-shadow: 0 0 0 4px #CFE8D7;
+}
+
+.live-stamp__text {
+  min-width: 0;
+}
+
+/* Above 768px the stamp sits at the right of the heading row, centred on the
+   heading's (last) line. The heading keeps a column clear for it, so the two
+   never overlap, even when the heading wraps. */
+@media (min-width: 769px) {
+  .live-head .section-heading {
+    padding-right: calc(var(--live-stamp-width) + 16px);
+  }
+
+  .live-stamp {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 28px + (var(--live-heading-size) * 0.575) - 10px);
+    justify-content: flex-end;
+    max-width: var(--live-stamp-width);
+    margin-bottom: 0;
+    text-align: right;
+  }
+}
+
+/* ---------- Grid and card ---------- */
+
+.live-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 1024px) {
+  .live-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.live-card {
+  min-width: 0;
+  min-height: 230px;
+  padding: 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow-wrap: break-word;
+}
+
+.live-card__city {
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+.live-card__time {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.live-card__badge {
+  display: flex;
+  width: fit-content;
+  margin-top: 12px;
+  padding: 5px 10px;
+}
+
+.live-card__rule {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.live-card__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 110px));
+  margin: 10px 0 0;
+}
+
+.live-stat {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 2px;
+  min-width: 0;
+}
+
+.live-stat__value {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.live-stat__label {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.live-card__next {
+  margin-top: 16px;
+  color: var(--court-2);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.live-card__down,
+.live-card__none {
+  margin-top: 13px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.live-card__down-note {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* ---------- Skeleton ---------- */
+
+.live-skel {
+  display: block;
+  max-width: 100%;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #ECF0EB 0%, #F5F7F3 50%, #ECF0EB 100%);
+  background-size: 200% 100%;
+  animation: live-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes live-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+.live-skel--city { width: 225px; height: 20px; margin-top: 1px; }
+.live-skel--time { width: 145px; height: 14px; margin-top: 10px; }
+.live-skel--badge { width: 84px; height: 28px; margin-top: 14px; }
+.live-skel-rule { margin-top: 12px; }
+.live-skel-stat { min-width: 0; padding-top: 7px; }
+.live-skel--value { width: 71px; height: 18px; }
+.live-skel--label { width: 51px; height: 12px; margin-top: 9px; }
+.live-skel--next { width: 274px; height: 14px; margin-top: 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .live-skel {
+    animation: none;
+  }
+}
+
+/* ---------- All-unavailable notice ---------- */
+
+/* Sized by its own content: shorter than the card grid (comp 07). */
+.live-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 20px 22px;
+  background: var(--paper);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-md);
+}
+
+.live-notice__icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+
+.live-notice__copy {
+  min-width: 0;
+}
+
+.live-notice__title {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.live-notice__body {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 24px;
+}

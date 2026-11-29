@@ -1,0 +1,6 @@
+<%# locals: (text: nil, dot: false) -%>
+<%# One line box for the loading and resolved stamps. With no text (no city has an open slot) the box is kept empty. %>
+<p class="live-stamp">
+  <% if dot %><span class="live-stamp__dot" aria-hidden="true"></span><% end %>
+  <% if text %><span class="live-stamp__text"><%= text %></span><% end %>
+</p>
