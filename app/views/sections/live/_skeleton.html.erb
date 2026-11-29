@@ -1,0 +1,23 @@
+<%# The frame's loading state (comp 05): the same grid and card boxes as the resolved cards. Only the loading label is exposed. %>
+<div class="live-result" aria-busy="true">
+  <%= render "sections/live/stamp", text: copy("live.stampLoading") %>
+  <div class="live-grid">
+    <% 3.times do %>
+      <div class="live-card live-card--skeleton" aria-hidden="true">
+        <span class="live-skel live-skel--city"></span>
+        <span class="live-skel live-skel--time"></span>
+        <span class="live-skel live-skel--badge"></span>
+        <div class="live-card__rule live-skel-rule"></div>
+        <div class="live-card__stats">
+          <% 3.times do %>
+            <div class="live-skel-stat">
+              <span class="live-skel live-skel--value"></span>
+              <span class="live-skel live-skel--label"></span>
+            </div>
+          <% end %>
+        </div>
+        <span class="live-skel live-skel--next"></span>
+      </div>
+    <% end %>
+  </div>
+</div>
