@@ -17,6 +17,8 @@ module ActiveSupport
 
     RALLY_ENV_KEYS = %w[RALLY_NOW WEATHER_URL].freeze
 
+    setup { Rails.cache.clear }
+
     # Freeze the clock and point the weather client at the local stub, so no
     # test ever calls api.weather.gov. Both are restored after every test.
     setup do
