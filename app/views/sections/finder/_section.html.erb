@@ -1,6 +1,30 @@
-<%# Shell owned by the Finder ticket (RRL-5), which replaces this folder. %>
-<section id="courts" class="section band-paper finder-shell" aria-labelledby="courts-heading">
+<%#
+  Court finder (RRL-5). The filters live in the page URL
+  (?state=&day=&time=&lights=1&parking=1). The form is a plain GET to / that
+  targets the "finder_results" Turbo Frame, so only the results are replaced
+  and the changed control keeps focus. With JavaScript off it is a normal GET
+  and the server renders the same rows.
+
+  Contract C-1: data comes from FinderHelper#finder_state(params) only, so this
+  partial renders under any controller and any HTTP method.
+
+  The body sits outside `.container` on purpose: Foundation's page test
+  expects the container to hold only the shared heading block.
+%>
+<% state = finder_state(params) %>
+<section id="courts" class="section band-paper finder-shell finder" aria-labelledby="courts-heading">
   <div class="container">
     <%= render "shared/section_heading", eyebrow: copy("finder.eyebrow"), heading: copy("finder.heading"), heading_id: "courts-heading", tone: "light" %>
+  </div>
+  <div class="finder-body">
+    <div class="finder-layout">
+      <%= render "sections/finder/form", filters: state[:filters] %>
+      <div class="finder-results" data-finder-results>
+        <%= turbo_frame_tag "finder_results", class: "finder-frame" do %>
+          <%= render "sections/finder/results", filters: state[:filters], rows: state[:rows], count: state[:count] %>
+        <% end %>
+      </div>
+    </div>
+    <p class="finder-status" role="status" aria-live="polite" aria-atomic="true" data-finder-status></p>
   </div>
 </section>

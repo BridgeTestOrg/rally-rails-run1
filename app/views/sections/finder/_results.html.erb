@@ -1,0 +1,20 @@
+<%# locals: (filters:, rows:, count:) -%>
+<div class="finder-results__inner" data-finder-filters="<%= finder_filters_json(filters) %>">
+  <div class="finder-summary">
+    <p class="finder-count" data-finder-count><%= finder_count_line(count, filters.day) %></p>
+    <%= link_to copy("finder.clear"), "/#courts", class: "finder-clear", data: { turbo_frame: "_top" } %>
+  </div>
+  <p class="finder-note"><%= copy("finder.localNote") %></p>
+
+  <% if rows.empty? %>
+    <div class="finder-empty">
+      <p class="finder-empty__title"><%= copy("finder.emptyTitle") %></p>
+      <p class="finder-empty__body"><%= copy("finder.emptyBody") %></p>
+      <%= rally_button copy("finder.clear"), variant: :court, href: "/#courts", class: "finder-empty__button", data: { turbo_frame: "_top" } %>
+    </div>
+  <% else %>
+    <ul class="finder-list">
+      <%= render partial: "sections/finder/court_row", collection: rows, as: :row %>
+    </ul>
+  <% end %>
+</div>
