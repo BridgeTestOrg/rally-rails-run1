@@ -1,0 +1,341 @@
+/*
+ * Waitlist (RRL-6): comps 13-17 and the waitlist region of comp 01.
+ *
+ * The section is the layout grid. Foundation's heading .container must be the
+ * section's only .container (its page test checks that), so the heading, the
+ * copy and the panel are grid items: heading and copy on the left, the card
+ * on the right, top-aligned. At 768px and below they stack.
+ *
+ * Measured at 1280px: content 84px-1196px, card 611px-1196px (585px wide),
+ * 28px card padding, 20px between fields, 48px inputs and button.
+ */
+
+.waitlist {
+  --waitlist-gap: 24px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 527fr) minmax(0, 609fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "heading panel"
+    "copy panel";
+  column-gap: var(--waitlist-gap);
+  align-items: start;
+  padding-inline: max(0px, calc((100% - 1160px) / 2));
+}
+
+.waitlist > .container {
+  grid-area: heading;
+}
+
+/* ---------- Copy column ---------- */
+
+.waitlist-copy {
+  grid-area: copy;
+  padding-inline: var(--gutter);
+  min-width: 0;
+}
+
+.waitlist-lead {
+  margin-top: 12px;
+  color: var(--on-court);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.waitlist-perks {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.waitlist-perk {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--paper);
+  font-size: 16px;
+  line-height: 25px;
+  font-weight: 600;
+}
+
+.waitlist-perk__check {
+  position: relative;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 1.5px;
+  border-radius: 50%;
+  background: var(--ball);
+}
+
+.waitlist-perk__check::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 4px;
+  width: 6px;
+  height: 11px;
+  border: solid var(--court);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+
+/* ---------- Panel and card ---------- */
+
+.waitlist-panel {
+  grid-area: panel;
+  padding-right: var(--gutter);
+  min-width: 0;
+}
+
+.waitlist-card {
+  padding: 28px;
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Form ---------- */
+
+.waitlist-form {
+  display: grid;
+  gap: 20px;
+}
+
+.waitlist-field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.waitlist-label {
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 21px;
+  font-weight: 600;
+}
+
+.waitlist-legend {
+  /* A legend ignores the fieldset's grid gap. */
+  margin-bottom: 8px;
+  padding: 0;
+}
+
+.waitlist-input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid #B9C6BD;
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.waitlist-input::placeholder {
+  color: #6B7C72;
+  opacity: 1;
+}
+
+.waitlist-select {
+  padding-inline: 18px 14px;
+  font-size: 17px;
+}
+
+.waitlist-input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.waitlist-input--invalid,
+.waitlist-input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+/* Segmented skill level: native radios, visually hidden but focusable. */
+.waitlist-segmented {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+}
+
+.waitlist-segmented--invalid {
+  border-color: var(--error);
+}
+
+.waitlist-segment__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.waitlist-segment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 0;
+  padding: 8px 6px;
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 600;
+  text-align: center;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  hyphens: none;
+  cursor: pointer;
+}
+
+.waitlist-segment:hover {
+  background: var(--ground);
+}
+
+.waitlist-segment__input:checked + .waitlist-segment {
+  background: var(--court);
+  color: var(--paper);
+  font-weight: 700;
+}
+
+.waitlist-segment__input:focus-visible + .waitlist-segment {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.waitlist-error {
+  color: var(--error);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+/* ---------- Submit ---------- */
+
+.waitlist-actions {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  margin-top: 0;
+}
+
+.waitlist-submit {
+  min-height: 48px;
+}
+
+.waitlist-fine {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+/* The status region exists from first render. It is visually hidden while it
+   only announces "Joining…", and shown when it carries a failure message. */
+.waitlist-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.waitlist-status.waitlist-status--visible {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  color: var(--error);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+/* ---------- Results ---------- */
+
+.waitlist-result {
+  display: grid;
+  justify-items: start;
+}
+
+.waitlist-result__title {
+  margin-top: 16px;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.waitlist-result__body {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.waitlist-result__cta {
+  margin-top: 20px;
+}
+
+/* ---------- Stacked (768px and below) ---------- */
+
+@media (max-width: 768px) {
+  .waitlist {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      "heading"
+      "copy"
+      "panel";
+  }
+
+  .waitlist-panel {
+    margin-top: 32px;
+    padding-left: var(--gutter);
+  }
+
+  .waitlist-perks {
+    margin-top: 24px;
+  }
+
+  .waitlist-result__title {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 360px) {
+  .waitlist-card {
+    padding: 20px;
+  }
+
+  .waitlist-segment {
+    padding-inline: 4px;
+    font-size: 13px;
+  }
+}

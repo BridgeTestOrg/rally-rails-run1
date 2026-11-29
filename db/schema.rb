@@ -10,5 +10,15 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 0) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_29_120000) do
+  create_table "waitlist_entries", force: :cascade do |t|
+    t.string "email", null: false
+    t.string "city", null: false
+    t.string "level", null: false
+    t.datetime "created_at", null: false
+    t.index ["city"], name: "index_waitlist_entries_on_city"
+    t.index ["email"], name: "index_waitlist_entries_on_email", unique: true
+    t.check_constraint "city IN ('highlands-ranch', 'santa-monica', 'hoboken')", name: "waitlist_entries_city_allowed"
+    t.check_constraint "level IN ('new', 'mid', 'pro')", name: "waitlist_entries_level_allowed"
+  end
 end

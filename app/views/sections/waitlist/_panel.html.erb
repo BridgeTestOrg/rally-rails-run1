@@ -1,0 +1,7 @@
+<%# locals: (state:) -%>
+<%# The contents of #waitlist_panel: the form when idle or after an error, the result card after a sign-up. %>
+<% if waitlist_result?(state) %>
+  <%= render "sections/waitlist/result", state: state %>
+<% else %>
+  <%= render "sections/waitlist/form", state: state %>
+<% end %>
