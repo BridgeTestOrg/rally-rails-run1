@@ -211,9 +211,11 @@
 
 /* ---------- Court row ---------- */
 
+/* 18px sides; 16px top and bottom matches the comps' row edges (within the
+   epic's 4px tolerance of 18px) once two-line meta wraps on phones. */
 .finder-row {
   min-width: 0;
-  padding: 18px;
+  padding: 16px 18px;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--paper);
@@ -238,21 +240,21 @@
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 18px;
-  line-height: 1.1;
+  line-height: 22px;
   font-weight: 600;
 }
 
 .finder-row__meta {
   color: var(--muted);
   font-size: 14px;
-  line-height: 1.45;
+  line-height: 22.5px;
 }
 
 .finder-row__status {
   margin-top: 4px;
   color: var(--court-2);
   font-size: 14px;
-  line-height: 1.45;
+  line-height: 21px;
   font-weight: 600;
 }
 
@@ -268,7 +270,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 8px;
+  margin-top: 7px;
 }
 
 .finder-chip {

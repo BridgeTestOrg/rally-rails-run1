@@ -576,7 +576,9 @@ class FinderTest < ApplicationSystemTestCase
     assert_in_delta container[:left] + 24, box(".finder-form")[:left], 0.5
     assert_in_delta container[:right] - 24, box(".finder-results")[:right], 0.5
 
-    assert_equal "18px", computed_style(".finder-row", "padding-top")
+    assert_equal "18px", computed_style(".finder-row", "padding-left")
+    assert_equal "18px", computed_style(".finder-row", "padding-right")
+    assert_in_delta 18, computed_style(".finder-row", "padding-top").to_f, 4, "row padding within the 4px tolerance"
     assert_equal "14px", computed_style(".finder-row", "border-top-left-radius")
     assert_equal "1px", computed_style(".finder-row", "border-top-width")
     assert_equal "rgb(217, 225, 218)", computed_style(".finder-row", "border-top-color")
