@@ -33,3 +33,7 @@
 # Ignore key files for decrypting credentials and more.
 /config/*.key
 
+
+# Rally brief attachments (never committed) and the runtime SQLite database
+/rally-brief/
+/data/rally.db*

@@ -1,10 +1,686 @@
 /*
- * This is a manifest file that'll be compiled into application.css.
+ * Rally foundation styles: fonts, design tokens (design/styles.md), shared
+ * layout, components and the Foundation sections.
  *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
+ * Propshaft's `stylesheet_link_tag :app` loads every stylesheet under app/assets, so
+ * later tickets add live.css, finder.css and waitlist.css with their own class
+ * prefixes instead of editing this file.
  */
+
+/* ---------- Fonts (self-hosted Google Fonts, Latin subset, SIL OFL) ---------- */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url("bricolage-grotesque-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("inter-latin.woff2") format("woff2");
+}
+
+/* ---------- Tokens (light only) ---------- */
+
+:root {
+  --ground: #F5F7F2;
+  --paper: #FFFFFF;
+  --ink: #0F2A1F;
+  --muted: #4A5D53;
+  --line: #D9E1DA;
+  --court: #14532D;
+  --court-2: #1E6B3D;
+  --ball: #D4F25C;
+  --ball-ink: #2B3A06;
+  --on-court: #CFE3D5;
+  --on-court-strong: #E4F1E7;
+  --error: #B42318;
+  --focus: #2563EB;
+
+  --badge-green-bg: #DCF5D0;
+  --badge-green-text: #1B5E20;
+  --badge-amber-bg: #FFE9B8;
+  --badge-amber-text: #7A4B00;
+  --badge-grey-bg: #E6E9EE;
+  --badge-grey-text: #3B4250;
+
+  --court-surface: #1F7A45;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --font-heading: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 20px;
+  --space-5: 28px;
+  --space-6: 48px;
+  --space-7: 72px;
+
+  --gutter: 24px;
+  --section-pad: 72px;
+
+  color-scheme: light;
+}
+
+@media (max-width: 768px) {
+  :root { --section-pad: 56px; }
+}
+
+@media (max-width: 520px) {
+  :root { --gutter: 16px; }
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  font-weight: 400;
+}
+
+h1, h2, h3, p, ol, ul {
+  margin: 0;
+}
+
+ol, ul {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--court-2);
+}
+
+:focus-visible {
+  outline: 3px solid #2563EB;
+  outline-offset: 2px;
+}
+
+/* Companion ring: on court-green surfaces the blue outline alone is low
+   contrast, so a light ring is drawn outside it (the outline stays as is). */
+.band-court :focus-visible {
+  box-shadow: 0 0 0 7px var(--paper);
+}
+
+/* ---------- Layout ---------- */
+
+.container {
+  width: 100%;
+  max-width: 1160px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-pad);
+}
+
+.section__body {
+  margin-top: 28px;
+}
+
+.band-court { background: var(--court); color: var(--paper); }
+.band-ground { background: var(--ground); }
+.band-paper { background: var(--paper); }
+
+/* ---------- Section heading ---------- */
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.section-heading--light .eyebrow { color: var(--court-2); }
+.section-heading--dark .eyebrow { color: var(--ball); }
+
+.section-heading__title {
+  margin-top: 8px;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.section-heading--light .section-heading__title { color: var(--ink); }
+.section-heading--dark .section-heading__title { color: var(--paper); }
+
+/* ---------- Badge ---------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge--green { background: var(--badge-green-bg); color: var(--badge-green-text); }
+.badge--amber { background: var(--badge-amber-bg); color: var(--badge-amber-text); }
+.badge--grey { background: var(--badge-grey-bg); color: var(--badge-grey-text); }
+
+/* ---------- Button ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.btn--ball { background: var(--ball); color: var(--ball-ink); }
+.btn--ball:hover { background: #C6E64A; }
+.btn--ball:active { background: #B8D83E; }
+
+.btn--ghost { background: transparent; color: var(--paper); border-color: var(--paper); }
+.btn--ghost:hover { background: rgba(255, 255, 255, 0.1); }
+.btn--ghost:active { background: rgba(255, 255, 255, 0.18); }
+
+.btn--court { background: var(--court); color: var(--paper); }
+.btn--court:hover { background: #0F4424; }
+.btn--court:active { background: #0B371D; }
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.btn[aria-disabled="true"] {
+  pointer-events: none;
+}
+
+.btn[aria-busy="true"] {
+  cursor: progress;
+}
+
+.btn__spinner {
+  display: none;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: rally-spin 0.8s linear infinite;
+}
+
+.btn[aria-busy="true"] .btn__spinner {
+  display: inline-block;
+}
+
+@keyframes rally-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Header ---------- */
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 72px;
+  padding-block: 14px;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--paper);
+  text-decoration: none;
+}
+
+.wordmark__logo {
+  width: 30px;
+  height: 30px;
+}
+
+.wordmark__name {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.site-nav__links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.site-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--on-court-strong);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-nav__link:hover {
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.site-header__cta {
+  min-height: 44px;
+  padding-block: 10px;
+  font-size: 15px;
+}
+
+@media (max-width: 768px) {
+  .site-nav__links { display: none; }
+}
+
+/* ---------- Hero ---------- */
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 452px);
+  align-items: center;
+  gap: 64px;
+  padding-top: 56px;
+  padding-bottom: 72px;
+}
+
+.hero__eyebrow {
+  color: var(--ball);
+}
+
+.hero__headline {
+  margin-top: 16px;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(40px, 6vw, 76px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+}
+
+.hero__accent {
+  display: block;
+  color: var(--ball);
+}
+
+.hero__lead {
+  margin-top: 20px;
+  max-width: 36em;
+  color: var(--on-court);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+@media (max-width: 768px) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-top: 40px;
+    padding-bottom: 48px;
+  }
+}
+
+/* ---------- Court drawing ---------- */
+
+/*
+ * The drawing is a two-row grid with equal rows: the upper row is empty and the
+ * hero card sits at the bottom of the lower row. Because both rows always have
+ * the same height, the net (at 50%) and the ball stay above the card; when the
+ * card needs more room (narrow widths, enlarged text) both rows grow and the
+ * drawing gets taller instead of clipping or covering the net.
+ */
+.court {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: var(--court-surface);
+  border: 6px solid var(--paper);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.court__drawing {
+  position: absolute;
+  inset: 0;
+}
+
+.court__net,
+.court__kitchen,
+.court__centre,
+.court__ball {
+  position: absolute;
+  display: block;
+}
+
+.court__net {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 6px;
+  transform: translateY(-50%);
+  background: var(--paper);
+}
+
+.court__kitchen {
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.8);
+  transform: translateY(-50%);
+}
+
+.court__kitchen--top { top: 32%; }
+.court__kitchen--bottom { top: 68%; }
+
+.court__centre {
+  left: 50%;
+  width: 3px;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.court__centre--top { top: 0; height: 32%; }
+.court__centre--bottom { top: 68%; bottom: 0; }
+
+.court__ball {
+  top: 20%;
+  right: 22%;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--ball);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.25);
+}
+
+.court__upper {
+  min-height: 0;
+}
+
+.court__lower {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 0;
+  /* clearance below the 6px net, then the 16px inset from the inner edges */
+  padding: 14px 16px 16px;
+}
+
+.hero-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 12px;
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--radius-md);
+}
+
+.hero-card__badge {
+  flex: none;
+}
+
+.hero-card__text {
+  flex: 1 1 11rem;
+  min-width: 0;
+}
+
+.hero-card__name {
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.hero-card__line {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+@media (max-width: 768px) {
+  .court { aspect-ratio: 16 / 10; }
+}
+
+@media (max-width: 520px) {
+  /* Reserve the longest supplied entry (one name line, two card lines) so the
+     time-zone swap never changes the card height. */
+  .hero-card__text {
+    min-height: calc(15px * 1.4 + 2px + 2 * 14px * 1.45);
+  }
+}
+
+/* ---------- How it works ---------- */
+
+.how__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.how-step {
+  padding: 24px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.how-step__number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--ball);
+  color: var(--ball-ink);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.how-step__title {
+  margin-top: 16px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.how-step__body {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+@media (max-width: 768px) {
+  .how__steps { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- FAQ ---------- */
+
+.faq__list {
+  max-width: 760px;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-item__question {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  padding: 10px 40px 10px 0;
+  font-size: 18px;
+  line-height: 1.55;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item__question::-webkit-details-marker {
+  display: none;
+}
+
+/* Decorative plus sign; turns into a minus while open. */
+.faq-item__question::before,
+.faq-item__question::after {
+  content: "";
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  width: 14px;
+  height: 3px;
+  margin-top: -1.5px;
+  background: var(--court);
+  border-radius: 1px;
+}
+
+.faq-item__question::after {
+  transform: rotate(90deg);
+}
+
+.faq-item[open] > .faq-item__question::after {
+  transform: rotate(0deg);
+}
+
+.faq-item__answer {
+  padding: 0 40px 20px 0;
+  color: var(--muted);
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  background: var(--ink);
+  color: var(--on-court);
+  font-size: 14px;
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-4);
+  padding-block: 25px;
+}
+
+.site-footer__links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.site-footer__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  .site-footer__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding-block: 40px;
+  }
+}
+
+/* ---------- Section shells (filled in by later tickets) ---------- */
+
+.live-shell { background: var(--ground); }
+.finder-shell { background: var(--paper); }
+.waitlist-shell { background: var(--court); }
+
+/* ---------- Reduced motion (keep last) ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
