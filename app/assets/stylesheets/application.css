@@ -599,7 +599,7 @@ a {
   display: flex;
   align-items: center;
   min-height: 64px;
-  padding: 10px 40px 10px 0;
+  padding: 4px 40px 4px 0;
   font-size: 18px;
   line-height: 1.55;
   font-weight: 600;
@@ -675,8 +675,14 @@ a {
   .site-footer__inner {
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
-    padding-block: 40px;
+    /* Links keep their 44px boxes; the tight gap and asymmetric padding
+       keep the visible text where comp 18 (phone) places it. */
+    gap: 6px;
+    padding-block: 36px 26px;
+  }
+
+  .site-footer__legal {
+    line-height: 20px;
   }
 }
 
