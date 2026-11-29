@@ -1,0 +1,8 @@
+<section id="faq" class="section band-paper faq" aria-labelledby="faq-heading">
+  <div class="container">
+    <%= render "shared/section_heading", eyebrow: copy("faq.eyebrow"), heading: copy("faq.heading"), heading_id: "faq-heading", tone: "light" %>
+    <div class="faq__list section__body">
+      <%= render partial: "shared/faq_item", collection: copy("faq.items"), as: :item %>
+    </div>
+  </div>
+</section>

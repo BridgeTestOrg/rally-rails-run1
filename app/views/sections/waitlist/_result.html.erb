@@ -1,0 +1,18 @@
+<%# locals: (state:) -%>
+<%#
+  Success (comp 17) and already-on-the-list (comp 16). Personalized, so it is
+  data-turbo-temporary: Turbo leaves it out of page snapshots. Focus is not
+  moved; the panel's live region announces it. Every value is ERB-escaped.
+%>
+<div class="waitlist-card waitlist-result waitlist-result--<%= state["status"] %>" data-turbo-temporary>
+  <% if state["status"] == "joined" %>
+    <%= rally_badge :success, copy("waitlist.success.badge"), class: "waitlist-result__badge" %>
+    <h3 class="waitlist-result__title"><%= copy_fill("waitlist.success.title", place: state["place"], city: state["city_label"]) %></h3>
+    <p class="waitlist-result__body"><%= copy_fill("waitlist.success.body", email: state["email"]) %></p>
+    <%= rally_button copy("waitlist.success.cta"), variant: :court, href: "#courts", class: "waitlist-result__cta" %>
+  <% else %>
+    <%= rally_badge :duplicate, copy("waitlist.duplicate.badge"), class: "waitlist-result__badge" %>
+    <h3 class="waitlist-result__title"><%= copy("waitlist.duplicate.title") %></h3>
+    <p class="waitlist-result__body"><%= copy_fill("waitlist.duplicate.body", email: state["email"], city: state["city_label"], date: state["date"]) %></p>
+  <% end %>
+</div>

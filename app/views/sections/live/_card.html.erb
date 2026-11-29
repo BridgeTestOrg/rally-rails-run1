@@ -1,0 +1,29 @@
+<%# locals: (entry:, instant:) -%>
+<%#
+  One city. No open slot: no forecast was requested, so no weather claim.
+  A slot without a forecast: that city's weather failed (comp 06).
+%>
+<div class="live-card" data-state="<%= entry.state %>">
+  <h3 class="live-card__city"><%= copy("hero.card.byTimeZone").fetch(entry.time_zone).fetch("name") %></h3>
+  <p class="live-card__time"><%= copy_fill("live.localTime", time: Rally::Format.time(instant, entry.time_zone)) %></p>
+  <% if entry.next_open.nil? %>
+    <div class="live-card__rule"></div>
+    <p class="live-card__none"><%= live_next_open_text(entry.next_open, entry.time_zone, instant) %></p>
+  <% elsif entry.available %>
+    <%= rally_badge(entry.verdict, live_verdict_text(entry.verdict), class: "live-card__badge") %>
+    <div class="live-card__rule"></div>
+    <dl class="live-card__stats">
+      <% { "temp" => entry.temp_f, "wind" => entry.wind_mph, "rain" => entry.rain_pct }.each do |key, value| %>
+        <div class="live-stat">
+          <dt class="live-stat__label"><%= copy("live.labels.#{key}") %></dt>
+          <dd class="live-stat__value"><%= copy_fill("live.units.#{key}", value: value) %></dd>
+        </div>
+      <% end %>
+    </dl>
+    <p class="live-card__next"><%= live_next_open_text(entry.next_open, entry.time_zone, instant) %></p>
+  <% else %>
+    <div class="live-card__rule"></div>
+    <p class="live-card__down"><%= copy_fill("live.cityUnavailable", city: entry.city) %></p>
+    <p class="live-card__down-note"><%= copy("live.cityUnavailableNote") %></p>
+  <% end %>
+</div>

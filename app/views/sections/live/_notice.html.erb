@@ -1,0 +1,8 @@
+<%# Every city with an open slot failed (comp 07). No polling: the next request retries. %>
+<div class="live-notice">
+  <%= image_tag "conditions-unavailable.svg", alt: "", width: 28, height: 28, class: "live-notice__icon" %>
+  <div class="live-notice__copy">
+    <p class="live-notice__title"><%= copy("live.allUnavailableTitle") %></p>
+    <p class="live-notice__body"><%= copy("live.allUnavailableBody") %></p>
+  </div>
+</div>

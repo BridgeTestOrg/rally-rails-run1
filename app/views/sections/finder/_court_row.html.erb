@@ -1,0 +1,22 @@
+<%# locals: (row:) -%>
+<li class="<%= class_names("finder-row", "finder-row--closed" => row.closed) %>" data-court-id="<%= row.id %>">
+  <div class="finder-row__head">
+    <div class="finder-row__text">
+      <h3 class="finder-row__name"><%= row.name %></h3>
+      <p class="finder-row__meta"><%= finder_meta(row) %></p>
+      <p class="finder-row__status"><%= row.status_text %></p>
+    </div>
+    <% if row.closed %>
+      <%= rally_badge :closed, copy("finder.closedBadge"), class: "finder-row__badge" %>
+    <% else %>
+      <%= rally_badge :open, copy_fill("finder.openCount", count: row.slots.size), class: "finder-row__badge" %>
+    <% end %>
+  </div>
+  <% unless row.closed %>
+    <ul class="finder-chips">
+      <% row.slots.each do |slot| %>
+        <li><time class="finder-chip" datetime="<%= slot[:at] %>"><%= finder_slot_time(slot, row.time_zone) %></time></li>
+      <% end %>
+    </ul>
+  <% end %>
+</li>

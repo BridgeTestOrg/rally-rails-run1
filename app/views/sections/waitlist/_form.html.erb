@@ -1,0 +1,77 @@
+<%# locals: (state:) -%>
+<%#
+  The waitlist form (comps 13-15). A plain POST to /waitlist with the
+  top-level fields email, city and level. novalidate: the server is the only
+  validator. With JavaScript on, Turbo submits it and the server answers with
+  a Turbo Stream; waitlist-form shows "Joining…" and blocks a second submit.
+
+  Error messages are data-turbo-temporary, and waitlist-form clears the email
+  before Turbo caches the page, so a snapshot never keeps an address.
+%>
+<% values = waitlist_form_values(state) %>
+<% server_error = state["server_error"].presence if state["status"] == "error" %>
+<div class="waitlist-card waitlist-form-card">
+  <%= form_with url: waitlist_entries_path, method: :post, local: true,
+        skip_enforcing_utf8: true,
+        class: "waitlist-form",
+        html: { novalidate: true },
+        data: {
+          controller: "waitlist-form",
+          waitlist_form_submitting_value: copy("waitlist.submitting"),
+          waitlist_form_server_error_value: copy("waitlist.errors.server"),
+          action: [
+            "submit->waitlist-form#guard",
+            "turbo:submit-start->waitlist-form#started",
+            "turbo:before-fetch-response->waitlist-form#response",
+            "turbo:submit-end->waitlist-form#ended",
+            "turbo:before-cache@document->waitlist-form#reset"
+          ].join(" ")
+        } do %>
+    <div class="waitlist-field">
+      <%= label_tag "waitlist-email", copy("waitlist.fields.email"), class: "waitlist-label" %>
+      <%= email_field_tag "email", values[:email], id: "waitlist-email",
+            class: [ "waitlist-input", ("waitlist-input--invalid" if waitlist_error(state, :email)) ],
+            autocomplete: "email", placeholder: copy("waitlist.fields.emailPlaceholder"),
+            aria: waitlist_error_aria(state, :email),
+            data: { waitlist_form_target: "email" } %>
+      <% if (message = waitlist_error(state, :email)) %>
+        <p class="waitlist-error" id="<%= waitlist_error_id(:email) %>" data-turbo-temporary><%= message %></p>
+      <% end %>
+    </div>
+
+    <div class="waitlist-field">
+      <%= label_tag "waitlist-city", copy("waitlist.fields.city"), class: "waitlist-label" %>
+      <%= select_tag "city", options_for_select(waitlist_city_options, values[:city]), id: "waitlist-city",
+            class: [ "waitlist-input", "waitlist-select", ("waitlist-input--invalid" if waitlist_error(state, :city)) ],
+            aria: waitlist_error_aria(state, :city) %>
+      <% if (message = waitlist_error(state, :city)) %>
+        <p class="waitlist-error" id="<%= waitlist_error_id(:city) %>" data-turbo-temporary><%= message %></p>
+      <% end %>
+    </div>
+
+    <fieldset class="waitlist-field waitlist-levels">
+      <legend class="waitlist-label waitlist-legend"><%= copy("waitlist.fields.level") %></legend>
+      <div class="waitlist-segmented<%= " waitlist-segmented--invalid" if waitlist_error(state, :level) %>">
+        <% WaitlistEntry::LEVELS.each do |level| %>
+          <% id = "waitlist-level-#{level}" %>
+          <%= radio_button_tag "level", level, values[:level] == level, id: id, class: "waitlist-segment__input",
+                aria: waitlist_error_aria(state, :level) %>
+          <%= label_tag id, copy("waitlist.levels.#{level}"), class: "waitlist-segment" %>
+        <% end %>
+      </div>
+      <% if (message = waitlist_error(state, :level)) %>
+        <p class="waitlist-error" id="<%= waitlist_error_id(:level) %>" data-turbo-temporary><%= message %></p>
+      <% end %>
+    </fieldset>
+
+    <div class="waitlist-actions">
+      <% if server_error %>
+        <p class="waitlist-error waitlist-error--server" id="waitlist-server-error" data-turbo-temporary><%= server_error %></p>
+      <% end %>
+      <p class="waitlist-status" role="status" data-waitlist-form-target="status"></p>
+      <%= rally_button copy("waitlist.submit"), variant: :court, type: "submit", class: "waitlist-submit",
+            data: { waitlist_form_target: "submit" } %>
+      <p class="waitlist-fine"><%= copy("waitlist.fine") %></p>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,24 @@
+<%#
+  Live conditions (RRL-4). The eyebrow and heading arrive with the page; the
+  city cards load in the "live_conditions" Turbo Frame from GET /live right
+  after the page loads. The frame's placeholder is the skeleton grid.
+
+  Contract C-1: no controller data, clock, weather or database work here, so
+  this partial renders under any controller and any HTTP method. With
+  JavaScript off the frame never loads and the skeleton stays.
+
+  The frame lives outside `.container` on purpose: Foundation's page test
+  expects the container to hold only the shared heading block.
+%>
+<section id="live" class="section band-ground live" aria-labelledby="live-heading">
+  <div class="container live-head">
+    <%= render "shared/section_heading", eyebrow: copy("live.eyebrow"), heading: copy("live.heading"), heading_id: "live-heading", tone: "light" %>
+  </div>
+  <div class="live-body">
+    <div class="live-region" aria-live="polite">
+      <%= turbo_frame_tag "live_conditions", src: live_conditions_path, class: "live-frame" do %>
+        <%= render "sections/live/skeleton" %>
+      <% end %>
+    </div>
+  </div>
+</section>

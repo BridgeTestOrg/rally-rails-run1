@@ -1,0 +1,21 @@
+<%# locals: (entries:, instant:, failed: false) -%>
+<%#
+  GET /live's response. Turbo swaps this frame's children into the page's
+  frame and drops its own attributes, so the inner wrapper carries the
+  resolved aria-busy state into the page.
+%>
+<% notice = failed || live_all_unavailable?(entries) -%>
+<% forecast = !notice && entries.any?(&:available) -%>
+<%= turbo_frame_tag "live_conditions", "aria-busy": "false" do %>
+  <div class="live-result" aria-busy="false">
+    <% if notice %>
+      <%= render "sections/live/stamp", text: live_stamp_text(entries, instant) %>
+      <%= render "sections/live/notice" %>
+    <% else %>
+      <%= render "sections/live/stamp", text: (live_stamp_text(entries, instant) if forecast), dot: forecast %>
+      <div class="live-grid">
+        <%= render partial: "sections/live/card", collection: entries, as: :entry, locals: { instant: instant } %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

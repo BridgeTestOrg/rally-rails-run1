@@ -1,1 +1,21 @@
-<h1>Rally</h1>
+<%#
+  Contract C-1
+  - This template and its partials take no controller instance variables;
+    PagesController#home supplies no data.
+  - Views may use the content helpers (copy, copy_fill), the shared components
+    (rally_badge, rally_button) and pure Rally::* modules.
+  - A section derives any data it needs in its own helper, from params, flash
+    and Rally::Clock.now only. ERB performs no database, weather or clock I/O.
+  - Every partial must render under any controller and any HTTP method
+    (e.g. ApplicationController.render(template: "pages/home")).
+%>
+<%= render "shared/header" %>
+<main id="main">
+  <%= render "shared/hero" %>
+  <%= render "sections/live/section" %>
+  <%= render "sections/finder/section" %>
+  <%= render "shared/how_it_works" %>
+  <%= render "sections/waitlist/section" %>
+  <%= render "shared/faq" %>
+</main>
+<%= render "shared/footer" %>

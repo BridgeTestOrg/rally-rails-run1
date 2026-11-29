@@ -1,0 +1,29 @@
+<%#
+  Waitlist (RRL-6). The copy column and the #waitlist_panel live region sit
+  side by side and stack at 768px and below. The panel element itself is never
+  replaced: Turbo Stream responses update its contents, so the live region
+  stays in place and announces the new state.
+
+  Contract C-1: the state comes from WaitlistHelper#waitlist_state(flash)
+  only, so this partial renders under any controller and any HTTP method.
+
+  The copy and panel sit outside `.container` on purpose: Foundation's page
+  test expects the container to hold only the shared heading block.
+%>
+<% state = waitlist_state(flash) %>
+<section id="waitlist" class="section band-court waitlist-shell waitlist" aria-labelledby="waitlist-heading">
+  <div class="container">
+    <%= render "shared/section_heading", eyebrow: copy("waitlist.eyebrow"), heading: copy("waitlist.heading"), heading_id: "waitlist-heading", tone: "dark" %>
+  </div>
+  <div class="waitlist-copy">
+    <p class="waitlist-lead"><%= copy("waitlist.lead") %></p>
+    <ul class="waitlist-perks">
+      <% copy("waitlist.perks").each do |perk| %>
+        <li class="waitlist-perk"><span class="waitlist-perk__check" aria-hidden="true"></span><%= perk %></li>
+      <% end %>
+    </ul>
+  </div>
+  <div id="waitlist_panel" class="waitlist-panel" aria-live="polite">
+    <%= render "sections/waitlist/panel", state: state %>
+  </div>
+</section>
