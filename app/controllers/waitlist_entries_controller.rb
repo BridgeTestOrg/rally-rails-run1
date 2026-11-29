@@ -56,7 +56,7 @@ class WaitlistEntriesController < ApplicationController
         }
       end
     rescue ActiveRecord::ActiveRecordError => e
-      logger.error("Waitlist sign-up failed (#{e.class.name})")
+      Rails.logger.error("Waitlist sign-up failed (#{e.class.name})")
       {
         "status" => "error",
         "values" => signup.values,
