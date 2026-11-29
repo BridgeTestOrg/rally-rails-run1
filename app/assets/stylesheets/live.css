@@ -99,6 +99,14 @@
   overflow-wrap: break-word;
 }
 
+/* At the narrowest widths the next-open line wraps; room for it is reserved
+   in the shared class, so the skeleton grows with the card. */
+@media (max-width: 360px) {
+  .live-card {
+    min-height: 250px;
+  }
+}
+
 .live-card__city {
   color: var(--ink);
   font-family: var(--font-heading);
