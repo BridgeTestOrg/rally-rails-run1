@@ -154,7 +154,6 @@
 .waitlist-input:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
-  box-shadow: none;
 }
 
 .waitlist-input--invalid,
