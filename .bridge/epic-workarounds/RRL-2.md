@@ -15,15 +15,12 @@ differently from the ticket text, and the steps a human still owns.
   fail. Brakeman 8.1.0 fails `--ensure-latest`, and `bundler-audit` flags Puma 8.1.1.
   This branch updates Brakeman to 8.1.1 and Puma to 8.1.3. That clears both failures.
   It also means Brakeman 8.1.1 can now detect the Ruby advisory.
-- **Delivered:** `bin/rubocop`, `bin/bundler-audit` and `bin/importmap audit` pass
-  locally. The Ruby advisory is **not** suppressed (no `config/brakeman.ignore`
-  entry) and Ruby is **not** upgraded. A Ruby upgrade changes the platform for
-  every ticket, the ticket does not authorize it, and Ruby 3.4.13 is not
-  installed on this worker, so the suite could not be verified against it.
-- **Human step:** upgrade Ruby to 3.4.13 (or later) in `.ruby-version` and the
-  `Dockerfile` `RUBY_VERSION`, run `bundle install` and both test suites, then
-  re-run `bin/brakeman --no-pager`. Do this before merging into the epic branch,
-  or as a separate change the epic depends on.
+- **Delivered (CI repair):** `.ruby-version` and the `Dockerfile` `RUBY_VERSION`
+  now pin Ruby 3.4.13, so `bin/brakeman --no-pager` reports no warnings and the
+  advisory is fixed rather than suppressed. CI installs Ruby from `.ruby-version`.
+  This worker has only Ruby 3.4.12, so the test suites were not run on 3.4.13
+  locally; the CI `test` and `system-test` jobs verify that.
+- **Human step:** install Ruby 3.4.13 locally and run `bundle install`.
 
 ## 2. AC-8 and AC-8.6: CI on this pull request (planned hand-off)
 
@@ -32,8 +29,8 @@ differently from the ticket text, and the steps a human still owns.
 - **Local evidence:** `bin/rails test` (45 runs, 0 failures) and
   `bin/rails test:system` (17 runs, 0 failures) pass locally. The workflow keeps
   the unfiltered `pull_request` trigger and all five jobs.
-- **Human step:** confirm the pull request's checks. Expect `scan_ruby` to stay
-  red until item 1 is done.
+- **Human step:** confirm the pull request's checks. Item 1 is expected to clear
+  `scan_ruby`.
 
 ## 3. AC-1.1: compared screenshots attached to the PR (planned hand-off)
 

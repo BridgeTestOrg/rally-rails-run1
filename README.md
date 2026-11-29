@@ -6,7 +6,7 @@ importmap, Stimulus, Turbo, minitest).
 
 ## Requirements
 
-Ruby 3.4.12 (see `.ruby-version`) and Bundler. System tests also need Google
+Ruby 3.4.13 (see `.ruby-version`) and Bundler. System tests also need Google
 Chrome.
 
 ## Run
