@@ -169,7 +169,7 @@ a {
 .section-heading--dark .eyebrow { color: var(--ball); }
 
 .section-heading__title {
-  margin-top: 8px;
+  margin-top: 12px;
   font-family: var(--font-heading);
   font-weight: 800;
   font-size: clamp(28px, 3.2vw, 40px);
@@ -206,7 +206,7 @@ a {
   justify-content: center;
   gap: 8px;
   min-height: 48px;
-  padding: 12px 24px;
+  padding: 12px 22px;
   border: 2px solid transparent;
   border-radius: var(--radius-pill);
   font-family: var(--font-body);
@@ -330,7 +330,7 @@ a {
 
 .site-header__cta {
   min-height: 44px;
-  padding-block: 10px;
+  padding: 10px 18px;
   font-size: 15px;
 }
 
@@ -390,28 +390,41 @@ a {
     padding-top: 40px;
     padding-bottom: 48px;
   }
+
+  .hero__lead {
+    margin-top: 14px;
+    line-height: 1.5;
+  }
 }
 
 /* ---------- Court drawing ---------- */
 
 /*
- * The drawing is a two-row grid with equal rows: the upper row is empty and the
- * hero card sits at the bottom of the lower row. Because both rows always have
- * the same height, the net (at 50%) and the ball stay above the card; when the
- * card needs more room (narrow widths, enlarged text) both rows grow and the
- * drawing gets taller instead of clipping or covering the net.
+ * The drawing is an auto-height grid with two equal rows (1fr 1fr in an
+ * indefinite-height grid always resolve to the same size). The upper row holds
+ * a spacer that gives the drawing its preferred 4:5 (16:10 at <=768px) shape;
+ * the hero card sits at the bottom of the lower row. Because the rows stay
+ * equal, the net (at 50%) and the ball stay above the card, and when the card
+ * needs more room (narrow widths, enlarged text) the drawing grows instead of
+ * clipping text or covering the net.
  */
 .court {
+  --court-ratio: 1.25; /* outer height / outer width */
   position: relative;
   display: grid;
   grid-template-rows: 1fr 1fr;
   width: 100%;
-  aspect-ratio: 4 / 5;
   background: var(--court-surface);
   border: 6px solid var(--paper);
   border-radius: var(--radius-lg);
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
-  overflow: hidden;
+}
+
+/* Half of the preferred inner height; % padding resolves against the width. */
+.court__upper::before {
+  content: "";
+  display: block;
+  padding-top: calc((100% + 12px) * var(--court-ratio) / 2 - 6px);
 }
 
 .court__drawing {
@@ -514,7 +527,7 @@ a {
 }
 
 @media (max-width: 768px) {
-  .court { aspect-ratio: 16 / 10; }
+  .court { --court-ratio: 0.625; }
 }
 
 @media (max-width: 520px) {
@@ -555,7 +568,7 @@ a {
 }
 
 .how-step__title {
-  margin-top: 16px;
+  margin-top: 12px;
   font-family: var(--font-heading);
   font-weight: 600;
   font-size: 20px;
