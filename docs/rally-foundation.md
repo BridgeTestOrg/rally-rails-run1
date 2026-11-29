@@ -34,8 +34,8 @@ What the Foundation change (RRL-2) added and why.
 
 ## Configuration
 
-- `RALLY_NOW` is active now. `WEATHER_URL` and `DATABASE_PATH` are reserved for
-  RRL-3 and RRL-6 (see the README).
+- `RALLY_NOW` is active now. `WEATHER_URL` and `DATABASE_PATH` were reserved for
+  RRL-3 and RRL-6 and are now active (see the README and `docs/waitlist.md`).
 - `.gitignore` ignores `/rally-brief/` (brief attachments) and `/data/rally.db*`.
 
 ## Data safety

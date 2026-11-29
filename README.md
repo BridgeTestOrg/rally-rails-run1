@@ -25,7 +25,7 @@ Server-side environment variables. They are read on the server only.
 |---|---|---|
 | `RALLY_NOW` | Active now (Foundation) | Replaces the clock everywhere. An ISO 8601 instant with an explicit offset (`Z` or `±HH:MM`), e.g. `2026-11-17T17:40:00-07:00`. A value without an offset, or one that does not parse, raises an error naming `RALLY_NOW`. Unset in normal use. All code reads time through `Rally::Clock.now`. |
 | `WEATHER_URL` | Active now (Courts & weather) | The weather service base URL, default `https://api.weather.gov`. Read on every request by `Rally::Weather`, the only outbound HTTP client; it is the only host called and no key is sent. Tests point it at the local stub. |
-| `DATABASE_PATH` | Takes effect with Waitlist (RRL-6) | The SQLite file for sign-ups, default `data/rally.db` (ignored by git). Foundation does not read it and leaves `config/database.yml` unchanged; the test database is always `storage/test.sqlite3`. |
+| `DATABASE_PATH` | Active now (Waitlist) | The SQLite file for waitlist sign-ups (development and production's primary database), default `data/rally.db` (ignored by git). Read when Rails loads `config/database.yml`. The test database is always `storage/test.sqlite3` and never reads it. Kamal sets it to `storage/rally.db` on the persistent volume. See `docs/waitlist.md`. |
 
 ## Test
 

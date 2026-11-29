@@ -9,9 +9,12 @@ default: &default
   max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
   timeout: 5000
 
+# Development and production's primary database hold the waitlist sign-ups at
+# DATABASE_PATH (default data/rally.db, ignored by git). The test database never
+# reads DATABASE_PATH, so tests cannot touch real sign-ups.
 development:
   <<: *default
-  database: storage/development.sqlite3
+  database: <%= ENV.fetch("DATABASE_PATH", "data/rally.db") %>
 
 # Warning: The database defined as "test" will be erased and
 # re-generated from your development database when you run "rake".
@@ -25,7 +28,7 @@ test:
 production:
   primary:
     <<: *default
-    database: storage/production.sqlite3
+    database: <%= ENV.fetch("DATABASE_PATH", "data/rally.db") %>
   cache:
     <<: *default
     database: storage/production_cache.sqlite3
