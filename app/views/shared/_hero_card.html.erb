@@ -1,0 +1,13 @@
+<% card = copy("hero.card.default") %>
+<%= tag.div class: "hero-card",
+      data: {
+        controller: "hero-card",
+        hero_card_by_time_zone_value: copy("hero.card.byTimeZone").to_json,
+        hero_card_near_you_badge_value: copy("hero.card.nearYouBadge")
+      } do %>
+  <%= rally_badge "success", card["badge"], class: "hero-card__badge", data: { hero_card_target: "badge" } %>
+  <div class="hero-card__text">
+    <p class="hero-card__name" data-hero-card-target="name"><%= card["name"] %></p>
+    <p class="hero-card__line" data-hero-card-target="line"><%= card["line"] %></p>
+  </div>
+<% end %>

@@ -1,0 +1,8 @@
+<section id="how" class="section band-ground how" aria-labelledby="how-heading">
+  <div class="container">
+    <%= render "shared/section_heading", eyebrow: copy("how.eyebrow"), heading: copy("how.heading"), heading_id: "how-heading", tone: "light" %>
+    <ol class="how__steps section__body">
+      <%= render partial: "shared/how_step", collection: copy("how.steps"), as: :step %>
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+<header class="site-header band-court">
+  <div class="container site-header__inner">
+    <a class="wordmark" href="/">
+      <%= image_tag "logo.svg", alt: "", width: 30, height: 30, class: "wordmark__logo" %>
+      <span class="wordmark__name"><%= copy("site.name") %></span>
+    </a>
+    <%= tag.nav class: "site-nav", aria: { label: copy("header.navLabel") } do %>
+      <ul class="site-nav__links">
+        <% copy("header.nav").each do |item| %>
+          <li><%= link_to item["label"], item["href"], class: "site-nav__link" %></li>
+        <% end %>
+      </ul>
+      <%= rally_button copy("header.cta"), variant: "ball", href: "#waitlist", class: "site-header__cta" %>
+    <% end %>
+  </div>
+</header>

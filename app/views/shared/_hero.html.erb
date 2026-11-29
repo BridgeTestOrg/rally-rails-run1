@@ -1,0 +1,19 @@
+<section class="hero band-court" aria-labelledby="hero-heading">
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <p class="eyebrow hero__eyebrow"><%= copy("hero.eyebrow") %></p>
+      <h1 id="hero-heading" class="hero__headline">
+        <%= copy("hero.headline") %>
+        <span class="hero__accent"><%= copy("hero.headlineAccent") %></span>
+      </h1>
+      <p class="hero__lead"><%= copy("hero.lead") %></p>
+      <div class="hero__actions">
+        <%= rally_button copy("hero.primaryCta"), variant: "ball", href: "#waitlist" %>
+        <%= rally_button copy("hero.secondaryCta"), variant: "ghost", href: "#live" %>
+      </div>
+    </div>
+    <div class="hero__art">
+      <%= render "shared/court_art" %>
+    </div>
+  </div>
+</section>

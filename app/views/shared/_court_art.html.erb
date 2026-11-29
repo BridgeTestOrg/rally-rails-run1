@@ -1,0 +1,14 @@
+<div class="court">
+  <%= tag.div class: "court__drawing", role: "img", aria: { label: copy("hero.courtArtLabel") } do %>
+    <span class="court__centre court__centre--top"></span>
+    <span class="court__kitchen court__kitchen--top"></span>
+    <span class="court__net"></span>
+    <span class="court__kitchen court__kitchen--bottom"></span>
+    <span class="court__centre court__centre--bottom"></span>
+    <span class="court__ball"></span>
+  <% end %>
+  <div class="court__upper"></div>
+  <div class="court__lower">
+    <%= render "shared/hero_card" %>
+  </div>
+</div>
